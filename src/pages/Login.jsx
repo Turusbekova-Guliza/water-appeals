@@ -22,11 +22,15 @@ function Login() {
       navigate("/");
     } catch (err) {
       console.error(err.code, err.message);
-      setError(
-        err.message === "no-profile"
-          ? "Пользователь не найден в системе. Обратитесь к администратору."
-          : "Неверный email или пароль",
-      );
+      if (err.message === "no-profile") {
+        setError(
+          "Пользователь не найден в системе. Обратитесь к администратору.",
+        );
+      } else if (err.code?.startsWith("auth/")) {
+        setError("Неверный email или пароль");
+      } else {
+        setError("Сервер данных недоступен. Попробуйте через минуту.");
+      }
       setLoading(false);
     }
   }
